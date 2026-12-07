@@ -2,8 +2,8 @@
 <p>This is Agent Toolkit Lite, the free edition: its Evidence and Enhanced Input tools, the <code class="short">agent_toolkit_lite_view</code> tool
 and its demo map. The full edition, Agent Toolkit, adds nine more domains with the same safety and answers. This guide
 covers what Lite ships.</p>
-<p>Agent Toolkit gives AI agents verified, undoable tools for Unreal Engine 5.8. It adds toolsets for editor domains
-that Epic's Unreal MCP toolsets don't cover, and every tool that changes your project:</p>
+<p>Agent Toolkit gives AI agents verified, undoable tools for Unreal Engine 5.8, next to Epic's own Unreal MCP toolsets.
+Every tool that changes your project:</p>
 <ul>
 <li>checks that it may touch the target (allowed folders, source control);</li>
 <li>can preview instead of applying (a dry run);</li>
@@ -36,9 +36,14 @@ final 5.9 release. What each version changed is in the <a href="#changelog">Chan
 <section id="quick-start"><h1>Quick start</h1>
 <h2>1. Install and enable</h2>
 <ol>
-<li>Install Agent Toolkit from Fab and add it to your Unreal Engine 5.8 project.</li>
-<li>Open the project. Agent Toolkit enables what it needs: <strong>Model Context Protocol</strong>, <strong>Toolset Registry</strong> and
-   <strong>Python Editor Script Plugin</strong>. Restart the editor if it asks you to.</li>
+<li>In the Epic Games Launcher, go to <strong>Unreal Engine → Library</strong>. Under <strong>Fab Library</strong>, find Agent Toolkit Lite and
+   click <strong>Install to Engine</strong>, then pick Unreal Engine 5.8. The launcher installs it into the engine, for every 5.8
+   project.</li>
+<li>Open your project and enable it there: <strong>Edit → Plugins</strong>, search for "Agent Toolkit Lite", tick it and restart
+   the editor. A plugin installed into the engine stays off in each project until you enable it. Agent Toolkit Lite
+   then enables what it needs: <strong>Model Context Protocol</strong>, <strong>Toolset Registry</strong> and <strong>Python Editor Script Plugin</strong>.
+   Restart the editor if it asks you to. To keep the plugin with the project instead, for example under source
+   control, copy its folder from the engine's <code>Engine/Plugins/Marketplace</code> folder into the project's <code class="short">Plugins</code> folder.</li>
 <li>Optional: Epic's own toolsets are separate plugins, off in a new project, and Agent Toolkit doesn't need them. To
    give your agent those too, enable <strong>EditorToolset</strong> (actors, assets, Blueprints, materials, levels and code mode) in
    <strong>Edit → Plugins</strong>, or <strong>All Toolsets</strong> for every Epic toolset, and restart the editor. All Toolsets also turns on
@@ -1142,6 +1147,10 @@ test suite, so they always match the current version.</p>
 <li><strong>The server doesn't answer after an editor restart</strong>: reconnect the client. MCP clients don't always reconnect on
   their own.</li>
 </ul>
+<h2>The agent sees no Agent Toolkit tools</h2>
+<p>The plugin isn't enabled in this project. Installing it from Fab puts it into the engine, where it stays off in each
+project until you enable it: <strong>Edit → Plugins</strong>, search for "Agent Toolkit", tick it and restart the editor. Then
+reconnect the client (in Claude Code: <code class="short">/mcp</code>).</p>
 <h2>Every call takes a third of a second or more</h2>
 <p>When the editor isn't the active window, Unreal slows it down to 3 frames per second. The MCP server answers once
 per frame, so each request waits up to about 330 ms. An agent that makes many calls feels slow.</p>
